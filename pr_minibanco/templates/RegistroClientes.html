@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Clientes</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Minibanco 🏦</h1>
+    </header>
+    <main class="container">
+        {% if messages %}
+            <ul class="messages card">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+
+    <section class="card">
+        <h2>👤✏️ Registro de Clientes</h2>
+        
+        <form action="{% url 'registro' %}" method="POST">
+            {% csrf_token %} <div class="form-group">
+                <label for="identificacion">Identificación:</label>
+                <input type="text" id="identificacion" name="identificacion" placeholder="Escribe tu número de ID">
+            </div>
+            <div class="form-group">
+                <label for="nombres">Nombres Completos:</label>
+                <input type="text" id="nombres" name="nombres_completos" placeholder="Escribe tus nombres y apellidos">
+            </div>
+            <div class="form-group">
+                <label for="Clave">Clave:</label>
+                <input type="password" id="Clave" name="clave" placeholder="Clave">
+            </div>
+            <button type="submit" class="btn">Registrar Cliente</button>
+        </form>
+    </section>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apertura Cuentas</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Minibanco 🏦</h1>
+    </header>
+    <main class="container">
+        {% if messages %}
+            <ul class="messages card">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+
+    <section class="card">
+        <h2>💳 Apertura de Cuentas</h2>
+        
+        <form action="{% url 'apertura' %}" method="POST">
+            {% csrf_token %} <div class="form-group">
+                <label for="cuenta-id">ID de Cuenta Asignado:</label>
+                <input type="text" id="cuenta-id" name="id_cuenta_display" 
+                       value="{{ proximo_numero_cuenta }}" readonly disabled
+                       style="background-color: #eee; color: #777; cursor: not-allowed;">
+            </div>
+            <div class="form-group">
+                <label for="tipo-cuenta">Tipo de Cuenta:</label>
+                <select id="tipo-cuenta" name="tipo_cuenta">
+                    <option value="AHO">Ahorro</option>
+                    <option value="CTE">Corriente</option>
+                    <option value="CDT">CDT</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Abrir Cuenta</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="link">Volver al Home</a>
+    </section>
+</body>
+</html>

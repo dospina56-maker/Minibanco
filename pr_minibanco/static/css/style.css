@@ -1,0 +1,161 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+}
+
+header {
+  background-color: #4A148C; 
+    color: white; 
+    padding: 20px 0; 
+    text-align: center; 
+    width: 100%; 
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem; 
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Estilo de las tarjetas */
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #007bff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Estilo de los formularios */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Estilo de los botones */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos específicos para botones de acciones */
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-success { background-color: #28a745; }
+.btn-success:hover { background-color: #218838; }
+
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #c82333; }
+
+.btn-info { background-color: #17a2b8; }
+.btn-info:hover { background-color: #138496; }
+
+/* Estilo para mostrar el saldo */
+.saldo {
+    background-color: #e9ecef;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.saldo p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+#saldo-actual {
+    font-weight: bold;
+    color: #0056b3;
+}
+
+/* Contenedor para alinear título y botón */
+.header-container {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    background-color: #007bff; 
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Estilo para el texto del título */
+.header-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Estilo para el botón circular */
+.btn-circular {
+    width: 35px;           
+    height: 35px;          
+    border-radius: 50%;    
+    background-color: #ffffff;
+    color: #007bff;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 24px;      
+    font-weight: bold;
+    text-decoration: none; 
+    transition: background-color 0.3s, color 0.3s; 
+}
+
+.btn-circular:hover {
+    background-color: #f0f0f0;
+    color: #0056b3;
+    cursor: pointer;
+}

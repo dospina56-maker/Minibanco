@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Movimientos</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Minibanco 🏦</h1>
+    </header>
+    <main class="container">
+        {% if messages %}
+            <ul class="messages card">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+
+    <section class="card">
+        <h2>💸 Movimientos y Saldos</h2>
+        
+        <h3>Cuenta: {{ cuenta.numero_cuenta }}</h3>
+        
+        <div class="saldo">
+            <p>Saldo Actual: <span id="saldo-actual">${{ cuenta.saldo|floatformat:2 }}</span></p>
+        </div>
+        
+        <form action="{% url 'movimientos' cuenta.id %}" method="POST">
+            {% csrf_token %} <div class="form-group">
+                <label for="valor-movimiento">Valor:</label>
+                <input type="number" id="valor-movimiento" name="valor" placeholder="$0.00" step="0.01">
+            </div>
+            <div class="acciones">
+                <button type="submit" name="consignar_btn" class="btn btn-success">Consignar</button>
+                <button type="submit" name="retirar_btn" class="btn btn-danger">Retirar</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card historial">
+        <h3>Historial de Movimientos</h3>
+        <table>
+            <tbody>
+                {% for mov in movimientos_list %}
+                <tr>
+                    <td>{{ mov.fecha|date:"Y-m-d H:i" }}</td>
+                    <td>{{ mov.get_tipo_movimiento_display }}</td>
+                    <td>${{ mov.monto|floatformat:2 }}</td>
+                    <td>{{ mov.descripcion }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No hay movimientos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <a href="{% url 'home' %}" class="link" style="text-align: center; display: block; margin-top: 20px;">Volver al Home</a>
+    
+</body>
+</html> 

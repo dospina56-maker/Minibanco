@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Estilos opcionales para la lista de cuentas */
+        .cuenta-item {
+            border-top: 1px solid #eee;
+            padding: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cuenta-info p {
+            margin: 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Bienvenido a Minibanco 🏦</h1>
+    </header>
+    
+    <main class="container">
+        {% if messages %}
+            <ul class="messages card">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+
+    <section class="card">
+        <h2 class="card-title">{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+        <br />
+        <div class="header-container">
+            <span class="header-title">💳 Apertura de Cuentas</span>
+            <a href="{% url 'apertura' %}" class="btn-circular">+</a>
+        </div>
+    </section>
+    
+    <section class="card">
+        <div class="header-container">
+            <span class="header-title">💸 Mis Cuentas</span>
+        </div>
+        
+        {% for cuenta in lista_cuentas %}
+            <div class="cuenta-item">
+                <div class="cuenta-info">
+                    <p><strong>{{ cuenta.numero_cuenta }}</strong> ({{ cuenta.get_tipo_cuenta_display }})</p>
+                    <p>Saldo: ${{ cuenta.saldo|floatformat:2 }}</p>
+                </div>
+                <a href="{% url 'movimientos' cuenta.id %}" class="btn-circular">+-</a>
+            </div>
+        {% empty %}
+            <p style="padding-top: 10px;">No tienes cuentas abiertas. ¡Abre una usando el botón de arriba!</p>
+        {% endfor %}
+    </section>
+    <section class="card">
+        <a href="{% url 'logout' %}" class="link">Cerrar Sesión</a>
+    </section>
+</body>
+</html>
